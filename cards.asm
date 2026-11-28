@@ -236,70 +236,70 @@ main PROC
   jmp invalid
 
 
-
-  shuffle playerDeck, 26                           ;Shuffle 26 cards into playerDeck         
-  shuffle compDeck, 26                             ;Shuffle 26 cards into computer deck
+  iDeclareWar:
+    shuffle playerDeck, 26                           ;Shuffle 26 cards into playerDeck         
+    shuffle compDeck, 26                             ;Shuffle 26 cards into computer deck
+    
+    mov playerDeckCount, 26                          ;Set playerCount to 26
+    mov compDeckCount, 26
   
-  mov playerDeckCount, 26                          ;Set playerCount to 26
-  mov compDeckCount, 26
-
-;Player types in whether to play
-mov edx, OFFSET bPrompt                            ;Prompt user to see if they want to play
-call WriteString
-mov edx, OFFSET buffer                             ;Intake user answer
-call ReadString
-
-cmp BYTE PTR [buffer], "Y"                         ;Check if user wants to play
-je gameLoop
-jmp endGame
-
-gameLoop:
-  call crlf
-  mov esi, OFFSET playerDeck                           ;Set playerCard
-  mov ebx, [esi]                                     
-  mov playerCard, ebx                                  
-  removeCards playerDeck, 0, playerDeckCount           ;Remove card from player deck
-  dec playerDeckCount
-  display pHas, playerCard                             ;display player card
-
-  mov esi, OFFSET compDeck                           ;Set compCard
-  mov ebx, [esi]
-  mov compCard, ebx
-  removeCards compDeck, 0, compDeckCount        ;Remove card from computer deck
-  dec compDeckCount
-  display cHas, compCard                            ;display the computer card
-
-  call compare                                      ;Determine who wins
-  call crlf
-  mov edx, OFFSET nextRound                                  ;Prompt player to see if they want to play the next round
-  call WriteString
-  mov edx, OFFSET buffer                              ;Take in input
-  call ReadString
-  cmp BYTE PTR [buffer], "Y"
-  je gameLoop                                         ;Jmp to beginning of loop of player wants to continue game
-
-  mov ebx, compDeckCount
-  cmp playerDeckCount, ebx                  ;Check which deck has more cards
-  ja pWins                                            ;Player wins if its deck has more
-  jb cWins                                            ;Computer loses if player deck has less
-
-  mov edx, OFFSET tGame                                      ;Tie output if decks are the same amount
-  call WriteString                                   
-  call crlf
-  jmp endGame
+    ;Player types in whether to play
+    mov edx, OFFSET bPrompt                            ;Prompt user to see if they want to play
+    call WriteString
+    mov edx, OFFSET buffer                             ;Intake user answer
+    call ReadString
+    
+    cmp BYTE PTR [buffer], "Y"                         ;Check if user wants to play
+    je gameLoop
+    jmp endGame
+    
+    gameLoop:
+      call crlf
+      mov esi, OFFSET playerDeck                           ;Set playerCard
+      mov ebx, [esi]                                     
+      mov playerCard, ebx                                  
+      removeCards playerDeck, 0, playerDeckCount           ;Remove card from player deck
+      dec playerDeckCount
+      display pHas, playerCard                             ;display player card
+    
+      mov esi, OFFSET compDeck                           ;Set compCard
+      mov ebx, [esi]
+      mov compCard, ebx
+      removeCards compDeck, 0, compDeckCount        ;Remove card from computer deck
+      dec compDeckCount
+      display cHas, compCard                            ;display the computer card
+    
+      call compare                                      ;Determine who wins
+      call crlf
+      mov edx, OFFSET nextRound                                  ;Prompt player to see if they want to play the next round
+      call WriteString
+      mov edx, OFFSET buffer                              ;Take in input
+      call ReadString
+      cmp BYTE PTR [buffer], "Y"
+      je gameLoop                                         ;Jmp to beginning of loop of player wants to continue game
+    
+      mov ebx, compDeckCount
+      cmp playerDeckCount, ebx                  ;Check which deck has more cards
+      ja pWins                                            ;Player wins if its deck has more
+      jb cWins                                            ;Computer loses if player deck has less
+    
+      mov edx, OFFSET tGame                                      ;Tie output if decks are the same amount
+      call WriteString                                   
+      call crlf
+      jmp endGame
+      
+      pWins:                                              ;PLayers wins output
+        mov edx, OFFSET pGame  
+        call WriteString
+        jmp endGame
+    
+      cWins:                                               ;computer wins output
+        mov edx, OFFSET cGame
+        call WriteString
+        jmp endGame
   
-  pWins:                                              ;PLayers wins output
-    mov edx, OFFSET pGame  
-    call WriteString
-    jmp endGame
-
-  cWins:                                               ;computer wins output
-    mov edx, OFFSET cGame
-    call WriteString
-    jmp endGame
-
-endGame:
-  exit
+    endGame:
+      exit
 main ENDP
 
 
