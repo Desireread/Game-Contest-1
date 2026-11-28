@@ -184,8 +184,9 @@ warDeck BYTE 8*4 DUP(?)
 
 playerWins BYTE "You have won this round!",0
 compWins BYTE "Computer has won this round!",0
-bPrompt BYTE "Ready to play (Y/N)? ",0
+bPrompt BYTE "Which game do you want to play?\n1. I Declare War\n2. BlackJack\n",0
 nextRound BYTE "Play another round (Y/N)? ", 0
+consoleStart BYTE "========================\n    CARD GAMES\n========================",0
 
 pGame BYTE "Player wins the game!", 0
 cGame BYTE "Computer wins the game!",0
@@ -220,6 +221,22 @@ clubs BYTE " of clubs",0
 .code
 ;_________________________________START_________________________________________________________
 main PROC
+
+  mov edx, OFFSET consoleStart
+  call WriteString
+  mov edx, OFFSET buffer
+  call ReadInt
+
+  cmp BYTE PTR [buffer], 1
+  je iDeclareWar
+
+  cmp BYTE PTR [buffer], 2
+  je blackjack
+
+  jmp invalid
+
+
+
   shuffle playerDeck, 26                           ;Shuffle 26 cards into playerDeck         
   shuffle compDeck, 26                             ;Shuffle 26 cards into computer deck
   
