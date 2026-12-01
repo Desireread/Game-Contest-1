@@ -187,6 +187,7 @@ compWins BYTE "Computer has won this round!",0
 bPrompt BYTE "Which game do you want to play?\n1. I Declare War\n2. BlackJack\n",0
 nextRound BYTE "Play another round (Y/N)? ", 0
 consoleStart BYTE "========================\n    CARD GAMES\n========================",0
+invalidInput BYTE "\nThat is an invalid input.\n\n", 0
 
 pGame BYTE "Player wins the game!", 0
 cGame BYTE "Computer wins the game!",0
@@ -221,19 +222,21 @@ clubs BYTE " of clubs",0
 .code
 ;_________________________________START_________________________________________________________
 main PROC
-
-  mov edx, OFFSET consoleStart
-  call WriteString
-  mov edx, OFFSET buffer
-  call ReadInt
-
-  cmp BYTE PTR [buffer], 1
-  je iDeclareWar
-
-  cmp BYTE PTR [buffer], 2
-  je blackjack
-
-  jmp invalid
+  gameChoice:
+    mov edx, OFFSET consoleStart
+    call WriteString
+    mov edx, OFFSET bPrompt
+    cal WriteString
+    mov edx, OFFSET buffer
+    call ReadInt
+  
+    cmp BYTE PTR [buffer], 1                           ;Player chooses I Declare war
+    je iDeclareWar
+  
+    cmp BYTE PTR [buffer], 2                           ;Player chooses 
+    je blackjack                    
+  
+    jmp invalid                                        ;Player makes invalid choice
 
 
   iDeclareWar:
@@ -297,9 +300,14 @@ main PROC
         mov edx, OFFSET cGame
         call WriteString
         jmp endGame
+
   
-    endGame:
-      exit
+  invalid:
+    mov edx, OFFSET invalidInput
+    call WriteString
+    jmp gameChoice                                      ;Let player rechoose
+  endGame:
+    exit
 main ENDP
 
 
