@@ -226,8 +226,12 @@ diamonds BYTE " of diamond",0
 clubs BYTE " of clubs",0
 
 playerTotal DWORD 0
-computerTotal DWORD 0
+compTotal DWORD 0
 aceEncountered DWORD 0
+acePrompt BYTE "You have an ace. Do you want it to count as 1 or 11",0
+aceOne BYTE "Your ace will count as 1.", 0
+aceEleven BYTE "Your ace will count as 11.", 0
+
 
 .code
 ;_________________________________START_________________________________________________________
@@ -334,8 +338,9 @@ main PROC
     mov esi, OFFSET compDeck
     mov ebx, [esi]
     display cHas, ebx, compTotal
+    
 
-    ;
+    
     
   
   invalid:
@@ -596,6 +601,25 @@ warDeclared PROC
  warDeclared ENDP
 
 
+playerAceDecision PROC
+  cmp playerTotal, 10
+  jle choice
+  
+  choice:
+    call crlf
+    mov edx, OFFSET acePrompt
+    call WriteString
 
+    mov edx, OFFSET buffer
+    call ReadInt
+
+    cmp edx, 1
+    je one
+
+    cmp edx, 11
+    jmp choice
+
+    one:
+      
 
 END main
