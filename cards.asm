@@ -332,14 +332,26 @@ main PROC
 
 
     call crlf
+    cmp aceEncountered, 1                                        ;Check if player pulled an ace
+
+    jne noAce
+    call aceEncountered
+    mov aceEncountered, 0
     call crlf
 
+    noAce:
+
+    mov edx, pHas                                              ;Display player total
+    call WriteString  
+    mov edx, playerTotal
+    call WriteInt
+    
     ;display computer card
     mov esi, OFFSET compDeck
     mov ebx, [esi]
     display cHas, ebx, compTotal
     
-
+    
     
     
   
