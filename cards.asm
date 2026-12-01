@@ -218,6 +218,8 @@ spades BYTE " of spades", 0
 diamonds BYTE " of diamond",0
 clubs BYTE " of clubs",0
 
+playerTotal DWORD 0
+computerTotal DWORD 0
 
 .code
 ;_________________________________START_________________________________________________________
@@ -296,6 +298,29 @@ main PROC
   blackjack:
     shuffle playerDeck, 2                           ;Shuffle 2 cards into playerDeck         
     shuffle compDeck, 2                             ;Shuffle 2 cards into playerDeck
+
+    call crlf
+    mov playerDeckCount, 2
+    mov compDeckCount, 2
+
+    ; Display player cards
+    mov ecx, playerDeckCount
+    mov esi, OFFSET playerDeck                           
+    displayPlayerCards:
+      mov ebx, [esi]                                                                     
+      display pHas, ebx                             ;display player card
+      add esi, 4
+      dec ecx
+      cmp ecx, 0
+      jg displayPlayerCards
+
+
+    call crlf
+    call crlf
+    ;display computer card
+    mov esi, OFFSET compDeck
+    mov ebx, [esi]
+    display pHas, ebx
     
   
   invalid:
@@ -451,6 +476,7 @@ compare PROC
   
       xor eax,eax                                    ;Operation to tell war function player wins (ZF =1)
       jmp endComparison
+
     computerBigger:
       mov edx, OFFSET compWins                        ;Print computer wins
       call WriteString
