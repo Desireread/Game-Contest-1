@@ -65,7 +65,7 @@ removeCards MACRO givenDeck, addr, size        ;Define the macro
 ENDM
 
 ;________________________________DISPLAY_________________________________________________
-display MACRO player, card
+display MACRO player, card, total
   LOCAL lessThanTen, ten, letter, ace, queen, king, jack, class, club, heart, spade, end
   mov edx, OFFSET player             ;Print out which player we are displaying the card for
   call WriteString
@@ -83,12 +83,15 @@ display MACRO player, card
     inc esi                          ;increase esi to read the number
     mov al, [esi]
     call WriteChar                   ;print the number to the screen
+    sub al, '0'
+    add total, eax
     jmp class                        ;Jump to determine class
 
   ten:
     inc esi                          ;increase esi to start at class
     mov edx, OFFSET tenOutput        
     call WriteString                 ;Print ten to screen
+    add total, 10
     jmp class                        ;Jump to determine class
 
   letter:                             
@@ -112,22 +115,26 @@ display MACRO player, card
     ace:
       mov edx, OFFSET aceOutput      ;output ace
       call WriteString
+      mov aceEncountered, 1
       jmp class
 
     queen:
       mov edx, OFFSET queenOutput    ;output queen
       call WriteString
+      add total, 10
       jmp class
 
     king:  
       mov edx, OFFSET kingOutput     ;output king
       call WriteString
+      add total, 10
       jmp class
 
     jack:
       mov edx, OFFSET jackOutput    ;output jack
       call WriteString
       dec esi                       ;decrease esi to check class
+      add total, 10
       jmp class                     
 
     class:
@@ -220,6 +227,7 @@ clubs BYTE " of clubs",0
 
 playerTotal DWORD 0
 computerTotal DWORD 0
+aceEncountered DWORD 0
 
 .code
 ;_________________________________START_________________________________________________________
@@ -296,6 +304,10 @@ main PROC
 
 ;___________________________________________________BACKJACK____________________________________________________________________________________
   blackjack:
+    
+    removeCards deck, deckCount, deckCount        ;Remove jokers(last 2 cards) from the main deck
+    removeCards deck, deckCount, deckCount
+
     shuffle playerDeck, 2                           ;Shuffle 2 cards into playerDeck         
     shuffle compDeck, 2                             ;Shuffle 2 cards into playerDeck
 
@@ -317,10 +329,13 @@ main PROC
 
     call crlf
     call crlf
+
     ;display computer card
     mov esi, OFFSET compDeck
     mov ebx, [esi]
-    display pHas, ebx
+    display cHas, ebx
+
+    
     
   
   invalid:
