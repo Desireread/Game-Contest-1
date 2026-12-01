@@ -228,10 +228,12 @@ clubs BYTE " of clubs",0
 playerTotal DWORD 0
 compTotal DWORD 0
 aceEncountered DWORD 0
-acePrompt BYTE "You have an ace. Do you want it to count as 1 or 11",0
+acePrompt BYTE "You have an ace. Do you want it to count as 1 or 11? ",0
 aceOne BYTE "Your ace will count as 1.", 0
 aceEleven BYTE "Your ace will count as 11.", 0
 
+
+playerPlayPrompt BYTE "Would you like to hit or stand? ",0
 
 .code
 ;_________________________________START_________________________________________________________
@@ -345,15 +347,32 @@ main PROC
     call WriteString  
     mov edx, playerTotal
     call WriteInt
-    
+    call crlf
+
     ;display computer card
     mov esi, OFFSET compDeck
     mov ebx, [esi]
     display cHas, ebx, compTotal
     
+    mov edx, cHas                                              ;Display player total
+    call WriteString  
+    mov edx, compTotal
+    call WriteInt
+
+    call crlf
     
-    
-    
+    mov edx, playerPlayPrompt            ;Prompt player to hit or stand
+    call WriteString
+
+    mov edx, OFFSET buffer
+    call ReadString
+
+    cmp BYTE PTR [buffer], "hit"
+    je hit
+
+    cmp BYTE PTR [buffer], "stand"
+    je stand
+
   
   invalid:
     mov edx, OFFSET invalidInput
