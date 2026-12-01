@@ -238,23 +238,13 @@ main PROC
   
     jmp invalid                                        ;Player makes invalid choice
 
-
+  ;_____________________________________________I DECLARE WAR_______________________________________________________________
   iDeclareWar:
     shuffle playerDeck, 26                           ;Shuffle 26 cards into playerDeck         
     shuffle compDeck, 26                             ;Shuffle 26 cards into computer deck
     
     mov playerDeckCount, 26                          ;Set playerCount to 26
     mov compDeckCount, 26
-  
-    ;Player types in whether to play
-    mov edx, OFFSET bPrompt                            ;Prompt user to see if they want to play
-    call WriteString
-    mov edx, OFFSET buffer                             ;Intake user answer
-    call ReadString
-    
-    cmp BYTE PTR [buffer], "Y"                         ;Check if user wants to play
-    je gameLoop
-    jmp endGame
     
     gameLoop:
       call crlf
@@ -301,6 +291,12 @@ main PROC
         call WriteString
         jmp endGame
 
+
+;___________________________________________________BACKJACK____________________________________________________________________________________
+  blackjack:
+    shuffle playerDeck, 2                           ;Shuffle 2 cards into playerDeck         
+    shuffle compDeck, 2                             ;Shuffle 2 cards into playerDeck
+    
   
   invalid:
     mov edx, OFFSET invalidInput
@@ -557,6 +553,8 @@ warDeclared PROC
   
   RET
  warDeclared ENDP
+
+
 
 
 END main
