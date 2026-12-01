@@ -602,11 +602,12 @@ warDeclared PROC
 
 
 playerAceDecision PROC
-  cmp playerTotal, 10
+  cmp playerTotal, 10                    ;Player can choose value of ace if total <=10
   jle choice
+  jmp one
   
-  choice:
-    call crlf
+  choice:                                
+    call crlf                            ;User chooses if they want ace to be 11 or 1
     mov edx, OFFSET acePrompt
     call WriteString
 
@@ -619,7 +620,19 @@ playerAceDecision PROC
     cmp edx, 11
     jmp choice
 
-    one:
-      
+    one:                                  ;Ace counts as 1
+      mov edx, OFFSET aceOne
+      call WriteString
+      add playerTotal, 1
+      jmp endAce
 
+    eleven:
+      mov edx, OFFSET aceEleven            ;ace counts as 11
+      call WriteString
+      add playerTotal, 11
+      jmp endAce
+
+  endAce:
+    ret
+playerAceDecision ENDP
 END main
