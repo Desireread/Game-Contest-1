@@ -263,14 +263,14 @@ main PROC
       mov playerCard, ebx                                  
       removeCards playerDeck, 0, playerDeckCount           ;Remove card from player deck
       dec playerDeckCount
-      display pHas, playerCard                             ;display player card
+      display pHas, playerCard, playerTotal                             ;display player card
     
       mov esi, OFFSET compDeck                           ;Set compCard
       mov ebx, [esi]
       mov compCard, ebx
       removeCards compDeck, 0, compDeckCount        ;Remove card from computer deck
       dec compDeckCount
-      display cHas, compCard                            ;display the computer card
+      display cHas, compCard, playerTotal                            ;display the computer card
     
       call compare                                      ;Determine who wins
       call crlf
@@ -320,7 +320,7 @@ main PROC
     mov esi, OFFSET playerDeck                           
     displayPlayerCards:
       mov ebx, [esi]                                                                     
-      display pHas, ebx                             ;display player card
+      display pHas, ebx, playerTotal                             ;display player card
       add esi, 4
       dec ecx
       cmp ecx, 0
@@ -333,9 +333,9 @@ main PROC
     ;display computer card
     mov esi, OFFSET compDeck
     mov ebx, [esi]
-    display cHas, ebx
+    display cHas, ebx, compTotal
 
-    
+    ;
     
   
   invalid:
