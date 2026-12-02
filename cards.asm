@@ -176,7 +176,7 @@ deal MACRO givenDeck, deckSize
   call RandomRange                                          ;Get a random card from deck
   mov placeHolder, eax
   imul eax, 4
-  mov esi OFFSET deck
+  mov esi, OFFSET deck
   add esi, eax
   mov ebx, [esi]
 
@@ -303,7 +303,7 @@ main PROC
       mov compCard, ebx
       removeCards compDeck, 0, compDeckCount        ;Remove card from computer deck
       dec compDeckCount
-      display cHas, compCard, playerTotal                            ;display the computer card
+      display cHas, compCard, compTotal                            ;display the computer card
     
       call compare                                      ;Determine who wins
       call crlf
@@ -337,11 +337,12 @@ main PROC
 
 ;___________________________________________________BLACKJACK____________________________________________________________________________________
   blackjack:
-    
+
+    dec deckCount
     removeCards deck, deckCount, deckCount        ;Remove jokers(last 2 cards) from the main deck
     dec deckCount
     removeCards deck, deckCount, deckCount
-    dec deckCount
+    
 
     shuffle playerDeck, 2                           ;Shuffle 2 cards into playerDeck         
     shuffle compDeck, 2                             ;Shuffle 2 cards into playerDeck
@@ -364,7 +365,7 @@ main PROC
       jg displayPlayerCardsLoop
 
       cmp playerTotal, 21
-      jge bust
+      jg bust
 
     call crlf
     cmp aceEncountered, 1                                        ;Check if player pulled an ace
@@ -376,9 +377,9 @@ main PROC
 
     noAce:
 
-    mov edx, pHas                                              ;Display player total
+    mov edx, OFFSET pHas                                              ;Display player total
     call WriteString  
-    mov edx, playerTotal
+    mov eax, playerTotal
     call WriteInt
     call crlf
 
@@ -387,9 +388,9 @@ main PROC
     mov ebx, [esi]
     display cHas, ebx, compTotal
     
-    mov edx, cHas                                              ;Display player total
+    mov edx, OFFSET cHas                                              ;Display player total
     call WriteString  
-    mov edx, compTotal
+    mov eax, compTotal
     call WriteInt
 
     call crlf
@@ -425,7 +426,7 @@ main PROC
 
       compTurn:
         cmp compTotal, 17
-        ja determineWinner
+        jae determineWinner
         call dealerTurn
         jmp compTurn
 
