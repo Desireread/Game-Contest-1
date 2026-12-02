@@ -762,8 +762,6 @@ playerAceDecision PROC
 playerAceDecision ENDP
 
 dealerTurn PROC
-  mov eax, 2000
-  call Delay
   mov compTotal, 0                      ;Clear computer total
   deal compDeck, compDeckCount
 
@@ -773,6 +771,9 @@ dealerTurn PROC
   mov ecx, 0
 
   displayCompCards:
+    mov eax, 2000
+    call Delay
+    call crlf
     mov ebx, [esi]
     mov compCard, ebx
     display cHas, compCard, compTotal 
