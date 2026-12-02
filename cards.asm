@@ -386,7 +386,8 @@ main PROC
     ;display computer card
     mov esi, OFFSET compDeck
     mov ebx, [esi]
-    display cHas, ebx, compTotal
+    mov compCard, ebx
+    display cHas, compCard, compTotal
     
     mov edx, OFFSET cHas                                              ;Display player total
     call WriteString  
@@ -395,7 +396,7 @@ main PROC
 
     call crlf
     playerTurn:
-      mov edx, playerPlayPrompt            ;Prompt player to hit or stand
+      mov edx, OFFSET playerPlayPrompt            ;Prompt player to hit or stand
       call WriteString
   
       mov edx, OFFSET buffer
@@ -436,8 +437,9 @@ main PROC
 
         cmp compTotal, 21
         ja compLoses
-    
-        cmp playerTotal, compTotal
+
+        mov eax, compTotal
+        cmp playerTotal, eax
         ja compLoses
         jb playerLoses
 
