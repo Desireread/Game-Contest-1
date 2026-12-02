@@ -417,6 +417,7 @@ main PROC
 
       hit:                                  
         mov playerTotal, 0
+        mov compTotal, 0
         deal playerDeck, playerDeckCount                  ;add card to player deck and update total
         jmp displayPlayerCards
         
@@ -431,6 +432,7 @@ main PROC
         mov edx, OFFSET playerBust
         call WriteString
         call crlf
+        jmp playerLoses
 
       compTurn:
 
@@ -768,7 +770,7 @@ dealerTurn PROC
   mov esi, OFFSET compDeck
 
   ;display computer cards                
-  mov ecx, 0
+  mov ecx, 1
 
   displayCompCards:
     mov eax, 2000
