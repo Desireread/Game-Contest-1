@@ -261,8 +261,8 @@ aceEleven BYTE "Your ace will count as 11.", 0
 playerPlayPrompt BYTE "Would you like to hit (H) or stand (S)? ",0
 playerBust BYTE "Opps! It seems you've busted", 0
 playerStand BYTE "You have chose to stand. It's the computer's turn", 0
-
-
+deckReset BYTE 54*4 DUP(?)
+deckSave BYTE 54*4 DUP(?)
 
 .code
 ;_________________________________START_________________________________________________________
@@ -347,6 +347,12 @@ main PROC
 
 ;___________________________________________________BLACKJACK____________________________________________________________________________________
   blackjack:
+    mov esi OFFSET, deck                           ;Save the deck
+    mov edi, OFFSET deckSave
+    mov ecx, SIZEOF deck
+    cld
+    rep movsb
+
 
     dec deckCount
     removeCards deck, deckCount, deckCount        ;Remove jokers(last 2 cards) from the main deck
@@ -465,19 +471,31 @@ main PROC
 
         mov edx, OFFSET tGame
         call WriteString
-        jmp endGame
+        jmp endBlackjack
         
       playerLoses:
         mov edx, OFFSET compWins              ;Print player wins to concole
         call WriteString
-        jmp endGame
+        jmp endBlackjack
 
       compLoses:
         mov edx, OFFSET playerWins              ;Print player wins to concole
         call WriteString
-        jmp endGame
+        jmp endBlackjack
 
-      
+      endBlackJack:                                                ;Reset game and prompt for another round
+
+        call crlf
+        call crlf
+        mov edx, OFFSET nextRound                                  ;Prompt player to see if they want to play the next round
+        call WriteString
+        mov edx, OFFSET buffer                              ;Take in input
+        call ReadString
+        cmp BYTE PTR [buffer], "N"
+        je gameChoice
+        
+        call resetBlackjack
+        jmp blackjack
   
   invalid:
     mov edx, OFFSET invalidInput
@@ -803,5 +821,21 @@ dealerTurn PROC
 
   ret
 dealerTurn ENDP
+
+
+resetBlackjack PROC
+  mov playerTotal,0
+  mov compTotal, 0
+  mov deckCount, 54
+
+  mov esi, OFFSET deckSave
+  mov edi, OFFSET deck
+  mov ecx, SIZEOF deck
+  cld
+  rep movsb
+
+  mov esi, OFFSET playerDeck
+  mov edi, OFFSET deckReset
+resetBlackJack ENDP
 
 END main
