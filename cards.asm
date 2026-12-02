@@ -84,6 +84,7 @@ display MACRO player, card, total
     mov al, [esi]
     call WriteChar                   ;print the number to the screen
     sub al, '0'
+    movzx eax, al
     add total, eax
     jmp class                        ;Jump to determine class
 
@@ -233,7 +234,8 @@ aceOne BYTE "Your ace will count as 1.", 0
 aceEleven BYTE "Your ace will count as 11.", 0
 
 
-playerPlayPrompt BYTE "Would you like to hit or stand? ",0
+playerPlayPrompt BYTE "Would you like to hit (H) or stand (S)? ",0
+playerBust BYTE "Opps! It seems you've busted", 0
 
 .code
 ;_________________________________START_________________________________________________________
@@ -242,14 +244,14 @@ main PROC
     mov edx, OFFSET consoleStart
     call WriteString
     mov edx, OFFSET bPrompt
-    cal WriteString
+    call WriteString
     mov edx, OFFSET buffer
     call ReadInt
   
-    cmp BYTE PTR [buffer], 1                           ;Player chooses I Declare war
+    cmp eax, 1                           ;Player chooses I Declare war
     je iDeclareWar
   
-    cmp BYTE PTR [buffer], 2                           ;Player chooses 
+    cmp eax, 2                           ;Player chooses 
     je blackjack                    
   
     jmp invalid                                        ;Player makes invalid choice
@@ -360,18 +362,21 @@ main PROC
     call WriteInt
 
     call crlf
-    
-    mov edx, playerPlayPrompt            ;Prompt player to hit or stand
-    call WriteString
+    playerTurn:
+      mov edx, playerPlayPrompt            ;Prompt player to hit or stand
+      call WriteString
+  
+      mov edx, OFFSET buffer
+      call ReadString
+  
+      cmp BYTE PTR [buffer], "H"
+      je hit
+  
+      cmp BYTE PTR [buffer], "S"
+      je stand
 
-    mov edx, OFFSET buffer
-    call ReadString
-
-    cmp BYTE PTR [buffer], "hit"
-    je hit
-
-    cmp BYTE PTR [buffer], "stand"
-    je stand
+      hit:
+        
 
   
   invalid:
@@ -645,10 +650,10 @@ playerAceDecision PROC
     mov edx, OFFSET buffer
     call ReadInt
 
-    cmp edx, 1
+    cmp eax, 1
     je one
 
-    cmp edx, 11
+    cmp eax, 11
     jmp choice
 
     one:                                  ;Ace counts as 1
