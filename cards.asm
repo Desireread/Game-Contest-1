@@ -171,7 +171,7 @@ display MACRO player, card, total
       
 ENDM
 
-MACRO deal givenDeck, deckSize
+deal MACRO givenDeck, deckSize
   mov eax, deckCount
   call RandomRange                                          ;Get a random card from deck
   mov placeHolder, eax
@@ -351,15 +351,17 @@ main PROC
     mov compDeckCount, 2
 
     ; Display player cards
+    displayPlayerCards:
     mov ecx, playerDeckCount
     mov esi, OFFSET playerDeck                           
-    displayPlayerCards:
-      mov ebx, [esi]                                                                     
-      display pHas, ebx, playerTotal                             ;display player card
+    displayPlayerCardsLoop:
+      mov ebx , [esi]       
+      mov playerCard, ebx
+      display pHas, playerCard, playerTotal                             ;display player card
       add esi, 4
       dec ecx
       cmp ecx, 0
-      jg displayPlayerCards
+      jg displayPlayerCardsLoop
 
       cmp playerTotal, 21
       jge bust
@@ -368,7 +370,7 @@ main PROC
     cmp aceEncountered, 1                                        ;Check if player pulled an ace
 
     jne noAce
-    call aceEncountered
+    call playerAceDecision
     mov aceEncountered, 0
     call crlf
 
@@ -722,6 +724,7 @@ playerAceDecision PROC
     je one
 
     cmp eax, 11
+    je eleven
     jmp choice
 
     one:                                  ;Ace counts as 1
@@ -746,13 +749,15 @@ dealerTurn PROC
   mov compTotal, 0                      ;Clear computer total
   deal compDeck, compDeckCount
 
+  mov esi, OFFSET compDeck
+
   ;display computer cards                
   mov ecx, 0
 
   displayCompCards:
-    mov esi, OFFSET compDeck
     mov ebx, [esi]
-    display cHas, ebx, compTotal 
+    mov compCard, ebx
+    display cHas, compCard, compTotal 
     inc ecx
     add esi, 4
     cmp ecx, compDeckCount
