@@ -384,6 +384,7 @@ main PROC
     call crlf
 
     ;display computer card
+    call crlf
     mov esi, OFFSET compDeck
     mov ebx, [esi]
     mov compCard, ebx
@@ -396,16 +397,22 @@ main PROC
 
     call crlf
     playerTurn:
+      call crlf
       mov edx, OFFSET playerPlayPrompt            ;Prompt player to hit or stand
       call WriteString
   
       mov edx, OFFSET buffer
+      mov ecx, SIZEOF buffer
       call ReadString
   
       cmp BYTE PTR [buffer], "H"
       je hit
+      cmp BYTE PTR [buffer], "h"
+      je hit
   
       cmp BYTE PTR [buffer], "S"
+      je stand
+      cmp BYTE PTR [buffer],"s"
       je stand
 
       hit:                                  
@@ -426,6 +433,7 @@ main PROC
         call crlf
 
       compTurn:
+
         cmp compTotal, 17
         jae determineWinner
         call dealerTurn
@@ -437,7 +445,7 @@ main PROC
 
         cmp compTotal, 21
         ja compLoses
-
+    
         mov eax, compTotal
         cmp playerTotal, eax
         ja compLoses
