@@ -424,30 +424,37 @@ main PROC
         call crlf
 
       compTurn:
-        cmp dealer, 17
+        cmp compTotal, 17
         ja determineWinner
         call dealerTurn
         jmp compTurn
 
       determineWinner:
         cmp playerTotal, 21
-        jae playerLoses
+        ja playerLoses
 
         cmp compTotal, 21
-        jae compLoses
+        ja compLoses
     
         cmp playerTotal, compTotal
         ja compLoses
+        jb playerLoses
+
+        mov edx, OFFSET tGame
+        call WriteString
+        jmp endGame
         
       playerLoses:
         mov edx, OFFSET compWins              ;Print player wins to concole
         call WriteString
+        jmp endGame
 
       compLoses:
         mov edx, OFFSET playerWins              ;Print player wins to concole
         call WriteString
+        jmp endGame
 
-      ;Add in prompt to play another round
+      
   
   invalid:
     mov edx, OFFSET invalidInput
