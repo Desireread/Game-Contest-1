@@ -347,8 +347,8 @@ main PROC
 
 ;___________________________________________________BLACKJACK____________________________________________________________________________________
   blackjack:
-    resetBlackjack                                 ;Reset all values
-    mov esi OFFSET, deck                           ;Save the deck
+    call resetBlackjack                                 ;Reset all values
+    mov esi, OFFSET deck                           ;Save the deck
     mov edi, OFFSET deckSave
     mov ecx, SIZEOF deck
     cld
