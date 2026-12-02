@@ -777,11 +777,18 @@ dealerTurn PROC
     mov ebx, [esi]
     mov compCard, ebx
     display cHas, compCard, compTotal 
+   
     inc ecx
     add esi, 4
     cmp ecx, compDeckCount
     jl displayCompCards
-  
+
+  mov edx, OFFSET cHas
+  call WriteString
+  mov eax, compTotal
+  call WriteInt
+  call crlf
+
   ret
 dealerTurn ENDP
 
