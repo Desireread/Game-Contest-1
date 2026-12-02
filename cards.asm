@@ -216,7 +216,7 @@ playerWins BYTE "You have won this round!",0
 compWins BYTE "Computer has won this round!",0
 bPrompt BYTE "Which game do you want to play?",0
 opt1 BYTE "1. I Declare War",0
-opt1 BYTE "2. BlackJack",0
+opt2 BYTE "2. BlackJack",0
 nextRound BYTE "Play another round (Y/N)? ", 0
 consoleStart BYTE "========================  CARD GAMES   ========================",0
 invalidInput BYTE "That is an invalid input.", 0
