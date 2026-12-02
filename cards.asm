@@ -238,6 +238,8 @@ playerPlayPrompt BYTE "Would you like to hit (H) or stand (S)? ",0
 playerBust BYTE "Opps! It seems you've busted", 0
 playerStand BYTE "You have chose to stand. It's the computer's turn", 0
 
+
+
 .code
 ;_________________________________START_________________________________________________________
 main PROC
@@ -379,23 +381,45 @@ main PROC
       je stand
 
       hit:                                  
+        mov playerTotal, 0
         shuffle playerDeck, 1                  ;add card to player deck and update total
         inc playerDeckCount
         jmp displayPlayerCards
         
-      stand:
+      stand:                                  ;Player chooses to stand, end player turn
         call crlf
         mov edx, OFFSET playerStand
-        call WriteString
+        call WriteString                       
         jmp compTurn
-      bust:
-        call crlf
+  
+      bust:                                    ;Player busts, end player turn
+        call crlf  
         mov edx, OFFSET playerBust
         call WriteString
         call crlf
 
       compTurn:
+        cmp dealer, 17
+        ja determineWinner
+        call dealerTurn
+        jmp compTurn
+
+      determineWinner:
+        cmp playerTotal, 21
+        jae playerLoses
+
+        cmp compTotal, 21
+        jae compLoses
+    
+        cmp playerTotal, compTotal
+        ja compLoses
         
+      playerLoses:
+        mov edx, OFFSET compWins              ;Print player wins to concole
+        call WriteString
+      compLoses:
+        mov edx, OFFSET playerWins              ;Print player wins to concole
+        call WriteString
   
   invalid:
     mov edx, OFFSET invalidInput
@@ -689,4 +713,16 @@ playerAceDecision PROC
   endAce:
     ret
 playerAceDecision ENDP
+
+dealerTurn PROC
+  mov compTotal, 0                      ;Clear computer total
+  ;display computer cards
+  mov esi, OFFSET compDeck
+  mov ebx, [esi]
+  display cHas, ebx, compTotal  
+
+endTurn:
+  ret
+dealerTurn ENDP
+
 END main
