@@ -236,6 +236,7 @@ aceEleven BYTE "Your ace will count as 11.", 0
 
 playerPlayPrompt BYTE "Would you like to hit (H) or stand (S)? ",0
 playerBust BYTE "Opps! It seems you've busted", 0
+playerStand BYTE "You have chose to stand. It's the computer's turn", 0
 
 .code
 ;_________________________________START_________________________________________________________
@@ -310,7 +311,7 @@ main PROC
         jmp endGame
 
 
-;___________________________________________________BACKJACK____________________________________________________________________________________
+;___________________________________________________BLACKJACK____________________________________________________________________________________
   blackjack:
     
     removeCards deck, deckCount, deckCount        ;Remove jokers(last 2 cards) from the main deck
@@ -334,6 +335,8 @@ main PROC
       cmp ecx, 0
       jg displayPlayerCards
 
+      cmp playerTotal, 21
+      jge bust
 
     call crlf
     cmp aceEncountered, 1                                        ;Check if player pulled an ace
@@ -375,9 +378,24 @@ main PROC
       cmp BYTE PTR [buffer], "S"
       je stand
 
-      hit:
+      hit:                                  
+        shuffle playerDeck, 1                  ;add card to player deck and update total
+        inc playerDeckCount
+        jmp displayPlayerCards
         
+      stand:
+        call crlf
+        mov edx, OFFSET playerStand
+        call WriteString
+        jmp compTurn
+      bust:
+        call crlf
+        mov edx, OFFSET playerBust
+        call WriteString
+        call crlf
 
+      compTurn:
+        
   
   invalid:
     mov edx, OFFSET invalidInput
