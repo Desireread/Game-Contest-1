@@ -406,8 +406,7 @@ main PROC
 
       hit:                                  
         mov playerTotal, 0
-        shuffle playerDeck, 1                  ;add card to player deck and update total
-        inc playerDeckCount
+        deal playerDeck, playerDeckCount                  ;add card to player deck and update total
         jmp displayPlayerCards
         
       stand:                                  ;Player chooses to stand, end player turn
@@ -742,14 +741,23 @@ playerAceDecision PROC
 playerAceDecision ENDP
 
 dealerTurn PROC
+  mov eax, 2000
+  call Delay
   mov compTotal, 0                      ;Clear computer total
-  ;display computer cards
-  
-  mov esi, OFFSET compDeck
-  mov ebx, [esi]
-  display cHas, ebx, compTotal  
+  deal compDeck, compDeckCount
 
-endTurn:
+  ;display computer cards                
+  mov ecx, 0
+
+  displayCompCards:
+    mov esi, OFFSET compDeck
+    mov ebx, [esi]
+    display cHas, ebx, compTotal 
+    inc ecx
+    add esi, 4
+    cmp ecx, compDeckCount
+    jl displayCompCards
+  
   ret
 dealerTurn ENDP
 
