@@ -171,6 +171,28 @@ display MACRO player, card, total
       
 ENDM
 
+MACRO deal givenDeck, deckSize
+  mov eax, deckCount
+  call RandomRange                                          ;Get a random card from deck
+  mov placeHolder, eax
+  imul eax, 4
+  mov esi OFFSET deck
+  add esi, eax
+  mov ebx, [esi]
+
+  removeCards deck, placeHolder, deckCount                           ;Remove the card from deck
+  dec deckCount
+
+  mov esi, OFFSET givenDeck                    ;Get first availiable index
+  mov eax, deckSize
+  imul eax, 4
+  add esi, eax
+
+  mov [esi], ebx                              ;insert card at first aviliable index
+  inc deckSize                                ;increase size of given deck
+  
+ENDM
+
 
 ;___________________________________________DATA________________________________________________
 .data
@@ -317,7 +339,9 @@ main PROC
   blackjack:
     
     removeCards deck, deckCount, deckCount        ;Remove jokers(last 2 cards) from the main deck
+    dec deckCount
     removeCards deck, deckCount, deckCount
+    dec deckCount
 
     shuffle playerDeck, 2                           ;Shuffle 2 cards into playerDeck         
     shuffle compDeck, 2                             ;Shuffle 2 cards into playerDeck
@@ -417,9 +441,12 @@ main PROC
       playerLoses:
         mov edx, OFFSET compWins              ;Print player wins to concole
         call WriteString
+
       compLoses:
         mov edx, OFFSET playerWins              ;Print player wins to concole
         call WriteString
+
+      ;Add in prompt to play another round
   
   invalid:
     mov edx, OFFSET invalidInput
@@ -717,6 +744,7 @@ playerAceDecision ENDP
 dealerTurn PROC
   mov compTotal, 0                      ;Clear computer total
   ;display computer cards
+  
   mov esi, OFFSET compDeck
   mov ebx, [esi]
   display cHas, ebx, compTotal  
