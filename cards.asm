@@ -214,10 +214,12 @@ warDeck BYTE 8*4 DUP(?)
 
 playerWins BYTE "You have won this round!",0
 compWins BYTE "Computer has won this round!",0
-bPrompt BYTE "Which game do you want to play?\n1. I Declare War\n2. BlackJack\n",0
+bPrompt BYTE "Which game do you want to play?",0
+opt1 BYTE "1. I Declare War",0
+opt1 BYTE "2. BlackJack",0
 nextRound BYTE "Play another round (Y/N)? ", 0
-consoleStart BYTE "========================\n    CARD GAMES\n========================",0
-invalidInput BYTE "\nThat is an invalid input.\n\n", 0
+consoleStart BYTE "========================  CARD GAMES   ========================",0
+invalidInput BYTE "That is an invalid input.", 0
 
 pGame BYTE "Player wins the game!", 0
 cGame BYTE "Computer wins the game!",0
@@ -268,8 +270,16 @@ main PROC
   gameChoice:
     mov edx, OFFSET consoleStart
     call WriteString
+    call crlf
     mov edx, OFFSET bPrompt
     call WriteString
+    call crlf
+    mov edx, OFFSET opt1
+    call WriteString
+    call crlf
+    mov edx, OFFSET opt2
+    call WriteString
+    call crlf
     mov edx, OFFSET buffer
     call ReadInt
   
