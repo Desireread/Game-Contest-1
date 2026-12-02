@@ -347,6 +347,7 @@ main PROC
 
 ;___________________________________________________BLACKJACK____________________________________________________________________________________
   blackjack:
+    resetBlackjack                                 ;Reset all values
     mov esi OFFSET, deck                           ;Save the deck
     mov edi, OFFSET deckSave
     mov ecx, SIZEOF deck
@@ -491,11 +492,9 @@ main PROC
         call WriteString
         mov edx, OFFSET buffer                              ;Take in input
         call ReadString
-        cmp BYTE PTR [buffer], "N"
-        je gameChoice
-        
-        call resetBlackjack
-        jmp blackjack
+        cmp BYTE PTR [buffer], "Y"
+        je blackJack
+        jmp gameChoice
   
   invalid:
     mov edx, OFFSET invalidInput
@@ -823,19 +822,30 @@ dealerTurn PROC
 dealerTurn ENDP
 
 
-resetBlackjack PROC
-  mov playerTotal,0
+resetBlackjack PROC                                
+  mov playerTotal,0                                    ;Reset int values 
   mov compTotal, 0
+  mov playerDeckCount, 0
+  mov compDeckCount, 0
   mov deckCount, 54
 
-  mov esi, OFFSET deckSave
+  mov esi, OFFSET deckSave                          ;Reset deck back to original state
   mov edi, OFFSET deck
   mov ecx, SIZEOF deck
   cld
   rep movsb
 
-  mov esi, OFFSET playerDeck
-  mov edi, OFFSET deckReset
+  mov esi, OFFSET deckReset                          ;Reset playerDeck
+  mov edi, OFFSET playerDeck
+  mov ecx, SIZEOF playerDeck
+  cld
+  rep movsb
+
+  mov esi, OFFSET deckReset                          ;Reset computerDeck
+  mov edi, OFFSET compDeck
+  mov ecx, SIZEOF compDeck
+  cld
+  rep movsb
 resetBlackJack ENDP
 
 END main
