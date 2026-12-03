@@ -353,11 +353,13 @@ main PROC
       pWins:                                              ;PLayers wins output
         mov edx, OFFSET pGame  
         call WriteString
+        call crlf
         jmp endWar
     
       cWins:                                               ;computer wins output
         mov edx, OFFSET cGame
         call WriteString
+        call crlf
         jmp endWar
 
     endWar:
