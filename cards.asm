@@ -822,7 +822,7 @@ dealerTurn PROC
   mov esi, OFFSET compDeck
 
   ;display computer cards                
-  mov ecx, 0
+  mov ecx, 1
   call crlf
   displayCompCards:
     mov eax, 2000
@@ -843,9 +843,11 @@ dealerTurn PROC
       cmp compTotal, 10
       ja cTen
       add compTotal, 11
+      mov aceEncountered, 0
       jmp nextCard
     cTen:
       add compTotal, 1
+      mov aceEncountered, 0
     
     nextCard:
       cmp ecx, compDeckCount
