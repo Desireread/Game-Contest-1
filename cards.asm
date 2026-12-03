@@ -260,7 +260,7 @@ aceEleven BYTE "Your ace will count as 11.", 0
 
 playerPlayPrompt BYTE "Would you like to hit (H) or stand (S)? ",0
 playerBust BYTE "Opps! It seems you've busted", 0
-playerStand BYTE "You have chose to stand. It's the computer's turn", 0
+playerStand BYTE "You have chosen to stand. It's the computer's turn", 0
 deckReset BYTE 54*4 DUP(?)
 deckSave BYTE 54*4 DUP(?)
 playerChoice BYTE "Choice: ",0
@@ -823,11 +823,10 @@ dealerTurn PROC
 
   ;display computer cards                
   mov ecx, 0
-
+  call crlf
   displayCompCards:
     mov eax, 2000
     call Delay
-    call crlf
     mov ebx, [esi]
     mov compCard, ebx
     push esi
