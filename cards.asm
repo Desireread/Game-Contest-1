@@ -834,8 +834,23 @@ dealerTurn PROC
     pop esi
     inc ecx
     add esi, 4
-    cmp ecx, compDeckCount
-    jl displayCompCards
+    cmp aceEncountered, 1                                      ;Check if there is an Ace
+    je cAce              
+
+    jmp nextCard
+
+    cAce:
+      cmp compTotal, 10
+      ja cTen
+      add compTotal, 11
+      jmp nextCard
+    cTen:
+      add compTotal, 1
+    
+    nextCard:
+      cmp ecx, compDeckCount
+      jl displayCompCards
+    
 
   mov edx, OFFSET cHas
   call WriteString
