@@ -864,6 +864,7 @@ dealerTurn PROC
 dealerTurn ENDP
 
 
+
 reset PROC                                
   mov playerTotal,0                                    ;Reset int values 
   mov compTotal, 0
