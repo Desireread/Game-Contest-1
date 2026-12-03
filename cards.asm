@@ -394,7 +394,11 @@ main PROC
     displayPlayerCardsLoop:
       mov ebx , [esi]       
       mov playerCard, ebx
+  
+      push esi                                                      ;Preserve esi
       display pHas, playerCard, playerTotal                             ;display player card
+      pop esi
+      
       add esi, 4
       dec ecx
       cmp ecx, 0
@@ -818,7 +822,7 @@ dealerTurn PROC
   mov esi, OFFSET compDeck
 
   ;display computer cards                
-  mov ecx, 1
+  mov ecx, 0
 
   displayCompCards:
     mov eax, 2000
@@ -826,8 +830,9 @@ dealerTurn PROC
     call crlf
     mov ebx, [esi]
     mov compCard, ebx
+    push esi
     display cHas, compCard, compTotal 
-   
+    pop esi
     inc ecx
     add esi, 4
     cmp ecx, compDeckCount
