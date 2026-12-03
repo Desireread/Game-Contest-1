@@ -22,13 +22,15 @@
 The Goal of blackjack is to get as close to 21 as possible
 
 1. Program shows player cards, followed by player total, then computer card, followed by their total
-3. Type in H to hit and redisplay player cards with new player total. Note that if you go over 21, your turn automatically ends and computer wins.
-4. Type in S to stand. The program will then go through the computer's turn and display the computer's cards, followed by its total, every time the computer draws.
-   
-5. Once the computer's turn is over, the winner of the round is determined
+   ![option2](2_begin_display.png)
+
+2. Type in H to hit and redisplay player cards with new player total. Note that if you go over 21, your turn automatically ends and computer wins.
+3. Type in S to stand. The program will then go through the computer's turn and display the computer's cards, followed by its total, every time the computer draws.
+   ![comp_turn](comp_turn.png)
+4. Once the computer's turn is over, the winner of the round is determined
    ![choice2](Choice_2.png)
-6. Type in Y to continue or N to stop the game
-7. Continue from step 5 under "How to use"
+5. Type in Y to continue or N to stop the game
+6. Continue from step 5 under "How to use"
 
 ## Sources
 
