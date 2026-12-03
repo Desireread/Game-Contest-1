@@ -264,6 +264,7 @@ playerStand BYTE "You have chose to stand. It's the computer's turn", 0
 deckReset BYTE 54*4 DUP(?)
 deckSave BYTE 54*4 DUP(?)
 playerChoice BYTE "Choice: ",0
+exitGame BYTE "3. Exit", 0
 .code
 ;_________________________________START_________________________________________________________
 main PROC
@@ -280,6 +281,9 @@ main PROC
     mov edx, OFFSET opt2
     call WriteString
     call crlf
+    mov edx,OFFSET exitGame
+    call WriteString
+    call crlf
     mov edx, OFFSET playerChoice
     call WriteString
     mov edx, OFFSET buffer
@@ -290,6 +294,9 @@ main PROC
   
     cmp eax, 2                           ;Player chooses 
     je blackjack                    
+
+    cmp eax, 3
+    je endGame
   
     jmp invalid                                        ;Player makes invalid choice
 
