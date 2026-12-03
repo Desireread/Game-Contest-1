@@ -503,8 +503,10 @@ main PROC
         mov edx, OFFSET nextRound                                  ;Prompt player to see if they want to play the next round
         call WriteString
         mov edx, OFFSET buffer                              ;Take in input
+        mov ecx, SIZEOF buffer
         call ReadString
         cmp BYTE PTR [buffer], "Y"
+
         je blackjack
         jmp gameChoice
   
@@ -858,6 +860,7 @@ reset PROC
   mov ecx, SIZEOF compDeck
   cld
   rep movsb
+  ret
 reset ENDP
 
 END main
