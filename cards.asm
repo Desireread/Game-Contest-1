@@ -263,7 +263,7 @@ playerBust BYTE "Opps! It seems you've busted", 0
 playerStand BYTE "You have chose to stand. It's the computer's turn", 0
 deckReset BYTE 54*4 DUP(?)
 deckSave BYTE 54*4 DUP(?)
-
+playerChoice BYTE "Choice: ",0
 .code
 ;_________________________________START_________________________________________________________
 main PROC
@@ -280,6 +280,8 @@ main PROC
     mov edx, OFFSET opt2
     call WriteString
     call crlf
+    mov edx, OFFSET playerChoice
+    call WriteString
     mov edx, OFFSET buffer
     call ReadInt
   
@@ -293,6 +295,13 @@ main PROC
 
   ;_____________________________________________I DECLARE WAR_______________________________________________________________
   iDeclareWar:
+    ;Save deck 
+      mov esi, OFFSET deck                           ;Save the deck
+      mov edi, OFFSET deckSave
+      mov ecx, SIZEOF deck
+      cld
+      rep movsb
+    
     shuffle playerDeck, 26                           ;Shuffle 26 cards into playerDeck         
     shuffle compDeck, 26                             ;Shuffle 26 cards into computer deck
     
@@ -332,22 +341,26 @@ main PROC
       mov edx, OFFSET tGame                                      ;Tie output if decks are the same amount
       call WriteString                                   
       call crlf
-      jmp endGame
+      jmp endWar
       
       pWins:                                              ;PLayers wins output
         mov edx, OFFSET pGame  
         call WriteString
-        jmp endGame
+        jmp endWar
     
       cWins:                                               ;computer wins output
         mov edx, OFFSET cGame
         call WriteString
-        jmp endGame
+        jmp endWar
+
+    endWar:
+      call reset
+      jmp gameChoice
 
 
 ;___________________________________________________BLACKJACK____________________________________________________________________________________
   blackjack:
-    call resetBlackjack                                 ;Reset all values
+    call reset                                 ;Reset all values
     mov esi, OFFSET deck                           ;Save the deck
     mov edi, OFFSET deckSave
     mov ecx, SIZEOF deck
@@ -485,7 +498,7 @@ main PROC
         jmp endBlackjack
 
       endBlackJack:                                                ;Reset game and prompt for another round
-
+        call reset
         call crlf
         call crlf
         mov edx, OFFSET nextRound                                  ;Prompt player to see if they want to play the next round
@@ -493,7 +506,7 @@ main PROC
         mov edx, OFFSET buffer                              ;Take in input
         call ReadString
         cmp BYTE PTR [buffer], "Y"
-        je blackJack
+        je blackjack
         jmp gameChoice
   
   invalid:
@@ -822,7 +835,7 @@ dealerTurn PROC
 dealerTurn ENDP
 
 
-resetBlackjack PROC                                
+reset PROC                                
   mov playerTotal,0                                    ;Reset int values 
   mov compTotal, 0
   mov playerDeckCount, 0
@@ -846,6 +859,6 @@ resetBlackjack PROC
   mov ecx, SIZEOF compDeck
   cld
   rep movsb
-resetBlackJack ENDP
+reset ENDP
 
 END main
