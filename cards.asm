@@ -180,8 +180,8 @@ deal MACRO givenDeck, deckSize
   add esi, eax
   mov ebx, [esi]
 
-  removeCards deck, placeHolder, deckCount                           ;Remove the card from deck
   dec deckCount
+  removeCards deck, placeHolder, deckCount                           ;Remove the card from deck
 
   mov esi, OFFSET givenDeck                    ;Get first availiable index
   mov eax, deckSize
