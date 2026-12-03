@@ -7,17 +7,27 @@
 3. Pull up cards.asm
 4. Run debugger   
    ![Running debugger](start_debug.png)
+5. Type in 1 for "I Declare War", 2 for "Blackjack", or 3 to exit
 
-   
-6. Type in Y to play   
+###I Declare War
+1. Type in Y to play   
    ![Type in Y](Type_Y.png)
    
-7. Program shows player and computer cards. Type Y to continue to next round   
+2. Program shows player and computer cards. Type Y to continue to next round   
    ![Continue to next Round](next_round.png)
    
-8. Repeat 6 & 7 until game is over or you want to quit. Type N to quit
+3. Repeat 6 & 7 until game is over or you want to quit. Type N to quit
    ![quit game](end_game.png)
    
+###Backjack
+The Goal of blackjack is to get as close to 21 as possible
+
+1. Program shows player cards, followed by player total, then computer card, followed by their total
+2. Type in H to hit and redisplay player cards with new player total. Note that if you go over 21, your turn automatically ends and computer wins.
+3. Type in S to stand. The program will then go through the computer's turn and display the computer's cards, followed by its total, every time the computer draws. 
+4. Once the computer's turn is over, the winner of the round is determined
+5. Type in Y to continue or N to stop the game
+6. Continue from step 5 under "How to use"
 
 ## Sources
 
